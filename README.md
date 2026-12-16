@@ -1,0 +1,123 @@
+# RK3588 / RK3588S Custom Android Firmwares — by Karmarrara
+
+High-performance, debloated, and hardware-tuned custom Android ROMs built from the ground up for **RK3588 / RK3588S** TV Boxes and Single Board Computers.
+
+- 📺 **YouTube Channel:** [youtube.com/@karmarrara](https://www.youtube.com/@karmarrara)
+- 🎬 **Android 13 v1.2 Showcase (H96 Max V58):** [youtu.be/e73pvn6xnYI](https://youtu.be/e73pvn6xnYI)
+- 🎬 **Roadmap & Overview (Android 16 / 14 / 13 + Station M3):** [youtu.be/sIzPjixKA5w](https://youtu.be/sIzPjixKA5w)
+- ☕ **Support & Unlock Milestones (Ko-fi):** [ko-fi.com/karmarrara](https://ko-fi.com/karmarrara)
+- 📢 **Telegram (Releases & Community):** *Link coming soon*
+- 💬 **Discord:** *Link coming soon*
+
+---
+
+## 📱 Supported Devices & Release Roadmap
+
+| Milestone | Device | SoC | Firmware & Kernel | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Free Release** | **H96 Max V58** | RK3588 | Android 13 v1.2 (`Kernel 5.10.160`) | ✅ **Available Now (Free)** |
+| **Free Release** | **H96 Max V58** | RK3588 | Android 14 Initial Build (`Kernel 6.1.75`) | ✅ **Available Now (Free)** |
+| **Milestone 1** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 14 AOSP — Station M3 Port (`Kernel 6.1.75`) | 🔄 **Active Goal on [Ko-fi](https://ko-fi.com/karmarrara)** |
+| **Milestone 2** (`US$ 200 / R$ 1.100`) | **Firefly Station M3** | RK3588S | Android 14 AOSP — Native Build (`Kernel 6.1.75`) | 🔒 Separate Goal |
+| **Milestone 3** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 16 Final Build (`Kernel 6.1.145`) | 🔒 Separate Goal |
+| **Milestone 4** (`US$ 200 / R$ 1.100`) | **Orange Pi 5** | RK3588S | Custom Android Port | 🔒 Separate Goal |
+| **Milestone 5** (`US$ 200 / R$ 1.100`) | **Orange Pi 5 Plus** | RK3588 | Custom Android Port | 🔒 Separate Goal |
+
+---
+
+## 🎯 Community Funding Goal
+
+Developing, reverse-engineering HALs/drivers, patching Codec2 binaries, and maintaining multi-OS builds requires dedicated hardware and tooling. Releases are unlocked milestone by milestone as each community goal is reached:
+
+- **Active Goal (Milestone 1):** `US$ 200 / R$ 1.100` — Unlocks **Android 14 (Station M3 Port)** for **H96 Max V58**
+- **International Support (PayPal / Card via Ko-fi):** [ko-fi.com/karmarrara](https://ko-fi.com/karmarrara)
+- **Brazil Support (Pix):** *Available in the YouTube video descriptions & LivePix QR*
+
+---
+
+## 📥 Free Downloads
+
+- **H96 Max V58 — Android 13 (v1.2):** *Download link will be added here (also check the Telegram link in the YouTube description)*
+- **H96 Max V58 — Android 14 Initial Build (v1.2):** *Download link will be added here (also check the Telegram link in the YouTube description)*
+
+---
+
+## ⚡ Detailed Changelogs
+
+### 1. Android 13 (v1.2) — `Kernel 5.10.160` (Free Release)
+
+**Variants:** `Standard` | `Standard_Root` (Native SU 6755) | `Overclock_UltraGaming` | `Overclock_UltraGaming_Root`
+
+#### Implementations
+- **Standard vs. Overclock UltraGaming Profiles:**
+  - *UltraGaming:* Locks CPU to **2.4 GHz (Big) / 1.8 GHz (Little)**, Mali GPU to **1.0 GHz**, and DMC memory to **2112 MHz**, with `vm.swappiness=0` and `4 GB ZRAM` for maximum gaming/emulation performance.
+  - *Standard:* Balanced governors (`schedutil` / `simple_ondemand` / `dmc_ondemand`) for cool, silent 24/7 streaming and IPTV.
+- **Full Gamepad & Controller Support (Kernel 5.10.160 Backports):**
+  - Custom kernel modules loaded at boot: `hid_playstation_v6.ko` (Linux 6.1 backport) and `xpad_v6.ko` (Linux 6.6 backport with 84 USB device aliases).
+  - **181 expanded keylayouts (`.kl`)** including `0810:0001` / `0810:0003` Twin USB / PS2 adapters, PS5 DualSense/Edge, PS4 DualShock 4, PS3 Sixaxis, Xbox Series/One/360, Switch Pro, 8BitDo, GameSir, Logitech, Razer, Hori, and Steam Controller.
+- **+20 dB Digital Audio Boost & Output Manager:**
+  - `ab_audioboost_12.jar` applies **+20 dB (2000 mB)** digital gain at boot, fixing low stock volume on TVs and soundbars, plus a built-in HDMI / S/PDIF switcher.
+- **Front LED Display (FD650):** GPIO 119/120 daemon initializes the 24h clock (`America/Sao_Paulo`) at boot and controls panel LEDs.
+- **Immersive Fullscreen Mode:** `qemu.hw.mainkeys=1` + `immersive.full=*` hides bottom navigation and top status bars for uninterrupted IPTV and gaming (with a native toggle in *Settings -> Display*).
+- **Pre-installed Utilities & Connectivity:** Stock `DocumentsUI` (`MANAGE_DOCUMENTS` enabled for emulator ROM folder access), `SmartTube 32.80` (with extracted `arm64` native libs preventing `libj2v8.so` crashes), `KarmarraraLog` (`dmesg` + `logcat` collector), `Projectivy Launcher`, `ADB over TCP/IP` (port `5555`), `0.0` UI animation scales, Gigabit Ethernet (`RTL8211F`), Wi-Fi 6 & BT (`AP6275P`), and `HDMI-CEC`.
+
+#### Fixes
+- **True Fullscreen HDR10 (BT.2020 / ST2084) on MediaCodec / CCodec:** Binary patch in `android.hardware.media.c2@1.1-service` (`dlopen` + `dlsym` on `libcodec2_rk_store.so`) and `libcodec2_hidl@1.0.so`, resolving `Could not describe raw.color` and unlocking true hardware HDR10 in SmartTube, Chrome, and ExoPlayer.
+- **AV1 10-bit Corruption:** Updated `libcodec2_rk_component.so` + `libmpp.so` to eliminate pink/green macroblock artifacts.
+- **HDMI 60Hz Auto-Detect:** Automatic support for `3840x2160@60`, `1920x1080@60`, and `1280x720@60`.
+
+---
+
+### 2. Android 14 — Base H96 (v1.2) — `Kernel 6.1.75` (Free Release)
+
+**Variants:** `Standard` | `Standard_Root` | `Overclock_UltraGaming` | `Overclock_UltraGaming_Root`
+
+#### Implementations
+- **Performance Profiles & App Bundle:** Standard and Overclock UltraGaming profiles (`swappiness=0` + locked clocks) with `ATVLauncher`, `ProjectivyLauncher`, `NovaPlayer`, `DocumentsUI`, and unrestricted `PackageInstaller`.
+- **Audio Booster (+20 dB)** via `ab_audioboost_12.jar` and automatic Twin USB / PS2 keylayout deployment to `/data/system/devices/keylayout`.
+- **FD650 Display & Standby LED Control:** Keeps 24h clock active while monitoring `/sys/class/drm/card0-HDMI-A-1/dpms` to turn off `work-led`, `net-green`, and `net-red` during standby.
+- **Boot Debloat & Network:** Disables unused stock apps (`camera2`, `calculator2`, `soundrecorder`), enables virtual keyboard alongside physical keyboards, enables ADB TCP (`5555`), and defaults first boot to `1920x1080@60`.
+
+#### Fixes
+- **USB Gadget HAL (`IUsbGadget`) UDC Spam & FallbackHome Deadlock:** Binary patch on `android.hardware.usb.gadget-service.rockchip` returning `Status::SUCCESS` without touching UDC + blocking `mount functionfs adb` in `init.rk30board.usb.rc`.
+- **Custom DTB (`h96_v58_a14_v12.dtb`):** Fixes CMA memory reservation and GICv3-ITS interrupt addressing (> 4 GB RAM) on Kernel 6.1.75.
+- **Gigabit Ethernet (`realtek.ko`):** Embedded and loaded cleanly at boot via `init.insmod.sh`.
+- **S/PDIF / Bitstream Routing:** `spdif_chk` service monitors `/data/system/rt_audio_config.xml` and reapplies `rockchip_audio_setting` after boot and standby wake.
+- **AV1 Decoder Bitrate Limit (`c2.rk.av1.decoder`):** Raised `media_codecs_c2_base.xml` cap from 20 Mbps to **120 Mbps** (`1-120000000`) for smooth high-bitrate 4K60 playback.
+- **`init.rockchip.rc` & `rild` Cleanup:** Fixed `#onesht` syntax typo to `oneshot`, disabled unused cellular modem daemon `rild.rc`, and set `sys.usb.config=none`.
+
+---
+
+### 3. Android 14 — Station M3 Port for H96 Max V58 (v1.0) — `Kernel 6.1.75` (Milestone 1)
+
+**Variants:** `NoRoot` | `NoRoot_UniTV` | `Root`
+
+- **Full Hardware Port:** Official Firefly Station M3 Android TV experience adapted to H96 Max V58 hardware (DTB, Wi-Fi/BT, Ethernet, IR, HDMI), `pt-BR` default, `swappiness=0`, custom H96 Max V58 boot logo & intro video.
+- **Audio & Apps:** AudioBoost +20 dB combined with recalibrated `/vendor/etc/default_volume_tables.xml` and `audio_policy_volumes_drc.xml`, plus `KarmarraraLog`, `SmartTube`, adapted `TvSettings`, and `LatinIME`.
+- **Fixes:** `vendor.led_standby` service for DPMS LED shutoff, `Backdrop` screensaver replacement + `tv_user_setup_complete=1` eliminating post-boot crashes, and dead init service cleanup.
+
+---
+
+### 4. Android 16 (v1.0) — `Kernel 6.1.145 GKI` (Milestone 3)
+
+**Variants:** `Standard` | `Standard_Root` | `Standard_NoRoot_UniTV` | `Overclock_UltraGaming` | `Overclock_UltraGaming_Root`
+
+#### Implementations
+- **Android 16 (SDK 36) `user / release-keys`:** Standard and Overclock UltraGaming builds with H96 DTB.
+- **Anti-Cheat / Non-Root Hardening:** `ro.secure=1`, `ro.debuggable=0`, `ro.force.debuggable=0`, `sys.rkadb.root=0`, and `SELinux Enforcing`, enabling games with strict anti-root checks (e.g., *Night Crows*).
+- **Persistent Widescreen Landscape Lock:** Combines `persist.sys.app.rotation=force_land`, `fixed-to-user-rotation`, and `set-ignore-orientation-request true` to keep mobile/utility apps in landscape.
+- **Audio, CEC & Tweaks:** `vendor.audioboost` (+20 dB), `hdmi_control_enabled=1` (HDMI-CEC), `vendor.led_standby`, `SmartTube`, `KarmarraraLog`, `0.0` animations, `America/Sao_Paulo` 24h clock, ADB TCP (`5555`), and bloatware removal.
+
+#### Fixes
+- **AV1 HDR10 (`Main10HDR10/6`) in `c2.rk.av1.decoder`:** Clean `nop` patch at `0xc3120` in `/system/lib64/libsfplugin_ccodec.so`, exposing profile `4096/65536` for true HDMI HDR10 output.
+- **UDC `g1` Kernel Spam:** Completely disabled `g1` gadget and `functionfs adb` across `init.rk30board.usb.rc`, `init.rockchip.rc`, and `init.rk3588.rc`, eliminating `dmesg` spam while keeping ADB over TCP/IP (`5555`).
+- **Factory Reset (`init_user0_failed`):** Updated `recovery.img` (`recovery.fstab`) to format `/data` as `ext4` with `fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized`, `quota`, and `reservedsize=128M`.
+- **Boot Fix (CMA + GICv3-ITS > 4 GB):** Patched DTB packed into `resource.img` for GKI 6.1.145.
+
+---
+
+## 🐛 Reporting Bugs
+
+If you encounter an issue on a supported device:
+1. Open the pre-installed **KarmarraraLog** app on your box and export the log (`dmesg` + `logcat`).
+2. Open a [New Issue](../../issues/new/choose) here on GitHub and attach the log along with your device model and firmware variant.
