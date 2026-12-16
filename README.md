@@ -18,12 +18,12 @@ High-performance, debloated, and hardware-tuned custom Android ROMs built from t
 | Milestone | Device | SoC | Firmware & Kernel | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Free Release** | **H96 Max V58** | RK3588 | Android 13 v1.2 (`Kernel 5.10.160`) | ✅ **[Available Now (Free)](https://github.com/Karmarrara43/rk3588-custom-android/releases/tag/v1.2-android13)** |
-| **Free Release** | **H96 Max V58** | RK3588 | Android 14 Initial Build (`Kernel 6.1.75`) | 🛠️ **Final Fixes Today (Preview on [Telegram](https://t.me/+ibukiBpcnVNkOWFh))** |
-| **Milestone 1** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 14 AOSP — Station M3 Port (`Kernel 6.1.75`) | 🔄 **Active Goal on [Ko-fi](https://ko-fi.com/karmarrara)** |
-| **Milestone 2** (`US$ 200 / R$ 1.100`) | **Firefly Station M3** | RK3588S | Android 14 AOSP — Native Build (`Kernel 6.1.75`) | 🔒 Separate Goal |
-| **Milestone 3** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 16 Final Build (`Kernel 6.1.145`) | 🔒 Separate Goal |
-| **Milestone 4** (`US$ 200 / R$ 1.100`) | **Orange Pi 5** | RK3588S | Custom Android Port | 🔒 Separate Goal |
-| **Milestone 5** (`US$ 200 / R$ 1.100`) | **Orange Pi 5 Plus** | RK3588 | Custom Android Port | 🔒 Separate Goal |
+| **Free Release** | **H96 Max V58** | RK3588 | Android 14 Initial Build — Tablet Base (`Kernel 6.1.75`) | 🛠️ **Final Fixes Today (Preview on [Telegram](https://t.me/+ibukiBpcnVNkOWFh))** |
+| **Milestone 1** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 14 ATV — Station M3 Port (`Kernel 6.1.75`) | 🔄 **Active Goal on [Ko-fi](https://ko-fi.com/karmarrara)** |
+| **Milestone 2** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 16 Final Build (`Kernel 6.1.145 GKI`) | 🔒 Upcoming Goal |
+| **Milestone 3** (`US$ 200 / R$ 1.100`) | **Firefly Station M3** | RK3588S | Android 14 Native Build (`Kernel 6.1.75`) | 🔒 Upcoming Goal |
+| **Milestone 4** (`US$ 200 / R$ 1.100`) | **Orange Pi 5** | RK3588S | Custom Android Port | 🔒 Upcoming Goal |
+| **Milestone 5** (`US$ 200 / R$ 1.100`) | **Orange Pi 5 Plus** | RK3588 | Custom Android Port | 🔒 Upcoming Goal |
 
 ---
 
@@ -54,9 +54,14 @@ Developing, reverse-engineering drivers, and testing low-level Android ports req
 
 ## 🎯 Community Funding Goal
 
-Releases are unlocked milestone by milestone as each community goal is reached:
+Releases are unlocked milestone by milestone (`US$ 200 / R$ 1.100` each) as each community goal is reached:
 
-- **Active Goal (Milestone 1):** `US$ 200 / R$ 1.100` — Unlocks **Android 14 (Station M3 Port)** for **H96 Max V58**
+- 🔄 **Active Goal — Milestone 1 (`US$ 200 / R$ 1.100`):** Unlocks **Android 14 ATV (Station M3 Port)** for **H96 Max V58**
+- 🔒 **Milestone 2 (`US$ 200 / R$ 1.100`):** Unlocks **Android 16 Final Build** for **H96 Max V58**
+- 🔒 **Milestone 3 (`US$ 200 / R$ 1.100`):** Unlocks **Android 14 Native Build** for **Firefly Station M3**
+- 🔒 **Milestone 4 (`US$ 200 / R$ 1.100`):** **Orange Pi 5** (`RK3588S`) Custom Android Port
+- 🔒 **Milestone 5 (`US$ 200 / R$ 1.100`):** **Orange Pi 5 Plus** (`RK3588`) Custom Android Port
+
 - **International Support (PayPal / Card via Ko-fi):** [ko-fi.com/karmarrara](https://ko-fi.com/karmarrara)
 - **Brazil Support (LivePix):** [livepix.gg/karmarrara](https://livepix.gg/karmarrara)
 
