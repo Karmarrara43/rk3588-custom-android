@@ -18,7 +18,7 @@ High-performance, debloated, and hardware-tuned custom Android ROMs built from t
 | Milestone | Device | SoC | Firmware & Kernel | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Free Release** | **H96 Max V58** | RK3588 | Android 13 v1.2 (`Kernel 5.10.160`) | ✅ **[Available Now (Free)](https://github.com/Karmarrara43/rk3588-custom-android/releases/tag/v1.2-android13)** |
-| **Free Release** | **H96 Max V58** | RK3588 | Android 14 Initial Build — Tablet Base (`Kernel 6.1.75`) | 🛠️ **Final Fixes Today (Preview on [Telegram](https://t.me/+ibukiBpcnVNkOWFh))** |
+| **Free Release** | **H96 Max V58** | RK3588 | Android 14 — Tablet Modified for ATV v1.2 (`Kernel 6.1.75`) | ✅ **[Available Now (Free)](https://github.com/Karmarrara43/rk3588-custom-android/releases/tag/v1.2-android14)** |
 | **Milestone 1** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 14 ATV — Station M3 Port (`Kernel 6.1.75`) | 🔄 **Active Goal on [Ko-fi](https://ko-fi.com/karmarrara)** |
 | **Milestone 2** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 16 Final Build (`Kernel 6.1.145 GKI`) | 🔒 Upcoming Goal |
 | **Milestone 3** (`US$ 200 / R$ 1.100`) | **Firefly Station M3** | RK3588S | Android 14 Native Build (`Kernel 6.1.75`) | 🔒 Upcoming Goal |
@@ -36,8 +36,12 @@ All 4 variants are available directly on [**GitHub Releases (`v1.2-android13`)**
 - `H96_Max_V58_Android13_Overclock_UltraGaming 1.2.7z` — 2.4/1.8 GHz CPU, 1.0 GHz GPU, 2112 MHz DMC (Non-Root)
 - `H96_Max_V58_Android13_Overclock_UltraGaming_Root 1.2.7z` — Overclock UltraGaming + Native SU 6755
 
-### H96 Max V58 — Android 14 Initial Build (v1.2)
-- An early build is available on the [Telegram Files Channel](https://t.me/+ibukiBpcnVNkOWFh). Final controller & audio booster fixes are being applied before uploading the `.7z` packages to GitHub Releases.
+### H96 Max V58 — Android 14 — Tablet Modified for ATV (v1.2)
+All 4 variants are available directly on [**GitHub Releases (`v1.2-android14`)**](https://github.com/Karmarrara43/rk3588-custom-android/releases/tag/v1.2-android14):
+- `H96_Max_V58_Android14_Standard_v1.2.7z` — Balanced daily / IPTV build (Non-Root)
+- `H96_Max_V58_Android14_Standard_Root_v1.2.7z` — Balanced build + Root
+- `H96_Max_V58_Android14_Overclock_UltraGaming_v1.2.7z` — 2.4/1.8 GHz CPU, 1.0 GHz GPU, DMC Performance (Non-Root)
+- `H96_Max_V58_Android14_Overclock_UltraGaming_Root_v1.2.7z` — Overclock UltraGaming + Root
 
 > 💡 **Before flashing:** Watch the [Android 13 Showcase on YouTube](https://youtu.be/e73pvn6xnYI) and join our [Telegram Community Chat](https://t.me/+Th3ZPWHJgh3iAgC1) if you have any questions or want to share feedback!
 
@@ -93,15 +97,26 @@ Releases are unlocked milestone by milestone (`US$ 200 / R$ 1.100` each) as each
 
 ---
 
-### 2. Android 14 — Base H96 (v1.2) — `Kernel 6.1.75` (Free Release)
+### 2. Android 14 — Base H96 / Tablet Modified for ATV (v1.2) — `Kernel 6.1.75` (Free Release)
 
-**Variants:** `Standard` | `Standard_Root` | `Overclock_UltraGaming` | `Overclock_UltraGaming_Root`
+**Variants:** `Standard` | `Standard_Root` | `Overclock_UltraGaming` | `Overclock_UltraGaming_Root`  
+**Build ID:** `H96_Max_V58_by_Karmarrara release-keys (UQ1A.240205.004.B1)`
 
 #### Implementations
-- **Performance Profiles & App Bundle:** Standard and Overclock UltraGaming profiles (`swappiness=0` + locked clocks) with `ATVLauncher`, `ProjectivyLauncher`, `NovaPlayer`, `DocumentsUI`, and unrestricted `PackageInstaller`.
-- **Audio Booster (+20 dB)** via `ab_audioboost_12.jar` and automatic Twin USB / PS2 keylayout deployment to `/data/system/devices/keylayout`.
-- **FD650 Display & Standby LED Control:** Keeps 24h clock active while monitoring `/sys/class/drm/card0-HDMI-A-1/dpms` to turn off `work-led`, `net-green`, and `net-red` during standby.
-- **Boot Debloat & Network:** Disables unused stock apps (`camera2`, `calculator2`, `soundrecorder`), enables virtual keyboard alongside physical keyboards, enables ADB TCP (`5555`), and defaults first boot to `1920x1080@60`.
+- **Performance Profiles & App Bundle:**
+  - *Standard:* `schedutil` / `simple_ondemand` / `dmc_ondemand`.
+  - *Overclock UltraGaming:* **2.4/1.8 GHz CPU**, **1.0 GHz GPU**, DMC Performance, `vm.swappiness=0`, `4 GB ZRAM`, and `0.0` animations.
+  - Pre-installed bundle: `ATVLauncher`, `ProjectivyLauncher`, `NovaPlayer`, `DocumentsUI`, and unrestricted `PackageInstaller`.
+- **WiFi Display (Miracast Send & Receive):**
+  - *Receiver (Sink):* Ported Rockchip's native `WifiDisplay` (`com.rockchip.wfd`) from stock Android 12 into `/system/priv-app/WifiDisplay/` with `CONFIGURE_WIFI_DISPLAY` whitelisted (`privapp-permissions-com.rockchip.wfd.xml`). Built custom native shims (`libws.so` for `libgui.so` ARM64 x8 trampolines + `getActiveDisplayMode` buffer protection, and `libwfd_sf.so` for `AHandler::deliverMessage` ABI compatibility on Android 14), tested live with **Samsung Smart View**.
+  - *Sender (Source):* Enabled via `persist.debug.wfd.enable=1` in `/vendor/build.prop`.
+- **SmartTube 32.80 Pre-installed & Fixed:** Integrated in `/system/app/SmartTube/` with all 4 `arm64` native libraries extracted to `lib/arm64/` (`libj2v8.so`, `libcronet.105.0.5195.68.so`, `libconscrypt_jni.so`, `libglide-webp.so`), eliminating the `libj2v8.so not found` error.
+- **Audio Booster (+20 dB) via Init:** `/system/etc/init/audioboost.rc` starts `ab_audioboost_12.jar` (`AudioBoost 2000`) automatically on `sys.boot_completed=1` inside the system linker namespace, boosting HDMI and S/PDIF output.
+- **KarmarraraLog (`logcat` + `dmesg`):** Pre-installed `com.karmarrara.logcat` with `READ_LOGS` and `WRITE_EXTERNAL_STORAGE` granted at boot, paired with `dmesg_restrict=0` in `init.insmod.sh` for full kernel log capture.
+- **Full Controller Support (`Kernel 6.1.75` + 181 Keylayouts):**
+  - Native Kernel 6.1.75 HID/X-Input drivers (`hid-playstation`, `xpad`, `hid-nintendo`) paired with **181 keylayout (`.kl`) files** in `/system/usr/keylayout/` (including Xbox Series X|S `Vendor_045e_Product_0b13.kl` and Twin USB PS2 / DragonRise `Vendor_0810_Product_0001.kl` & `0003.kl`).
+  - *Compatible Controllers (USB & Bluetooth):* **PS5 DualSense / Edge**, **PS4 DualShock 4 (v1/v2)**, **PS3 DualShock 3 / Sixaxis**, **Xbox Series X|S**, **Xbox One / One S / Elite**, **Xbox 360** (wired & wireless receiver), **Nintendo Switch Pro**, **Twin USB PS2 / DragonRise**, **8BitDo**, **Logitech**, **SteelSeries**, **Valve Steam Controller**, and **Google Stadia**.
+- **Visual Identity, FD650 Display & Boot Tweaks:** Custom `ANDROID 14 ATV` boot logo & `bootanimation.zip`, 24h FD650 front clock with DPMS standby LED shutoff (`work-led`, `net-green`, `net-red`), disables unused stock apps (`camera2`, `calculator2`, `soundrecorder`), enables virtual keyboard alongside physical keyboards, enables `ADB TCP (5555)`, and defaults first boot to `1920x1080@60`.
 
 #### Fixes
 - **USB Gadget HAL (`IUsbGadget`) UDC Spam & FallbackHome Deadlock:** Binary patch on `android.hardware.usb.gadget-service.rockchip` returning `Status::SUCCESS` without touching UDC + blocking `mount functionfs adb` in `init.rk30board.usb.rc`.
