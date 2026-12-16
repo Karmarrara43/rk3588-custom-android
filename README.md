@@ -2,12 +2,14 @@
 
 High-performance, debloated, and hardware-tuned custom Android ROMs built from the ground up for **RK3588 / RK3588S** TV Boxes and Single Board Computers.
 
-- 📺 **YouTube Channel:** [youtube.com/@karmarrara](https://www.youtube.com/@karmarrara)
+- 📺 **YouTube Channel (Subscribe & Comment!):** [youtube.com/@karmarrara](https://www.youtube.com/@karmarrara)
 - 🎬 **Android 13 v1.2 Showcase (H96 Max V58):** [youtu.be/e73pvn6xnYI](https://youtu.be/e73pvn6xnYI)
 - 🎬 **Roadmap & Overview (Android 16 / 14 / 13 + Station M3):** [youtu.be/sIzPjixKA5w](https://youtu.be/sIzPjixKA5w)
+- 📢 **Telegram Community Chat (Support & Q&A):** [Join Telegram Group](https://t.me/+Th3ZPWHJgh3iAgC1)
+- 📁 **Telegram Files & Tutorials Channel:** [Open Channel](https://t.me/+ibukiBpcnVNkOWFh)
+- 💬 **Discord Server:** [Join Discord](https://discord.com/invite/EuXhEVx5gk)
 - ☕ **Support & Unlock Milestones (Ko-fi):** [ko-fi.com/karmarrara](https://ko-fi.com/karmarrara)
-- 📢 **Telegram (Releases & Community):** *Link coming soon*
-- 💬 **Discord:** *Link coming soon*
+- 🇧🇷 **Brazil Support (LivePix):** [livepix.gg/karmarrara](https://livepix.gg/karmarrara)
 
 ---
 
@@ -15,8 +17,8 @@ High-performance, debloated, and hardware-tuned custom Android ROMs built from t
 
 | Milestone | Device | SoC | Firmware & Kernel | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Free Release** | **H96 Max V58** | RK3588 | Android 13 v1.2 (`Kernel 5.10.160`) | ✅ **Available Now (Free)** |
-| **Free Release** | **H96 Max V58** | RK3588 | Android 14 Initial Build (`Kernel 6.1.75`) | ✅ **Available Now (Free)** |
+| **Free Release** | **H96 Max V58** | RK3588 | Android 13 v1.2 (`Kernel 5.10.160`) | ✅ **[Available Now (Free)](https://github.com/Karmarrara43/rk3588-custom-android/releases/tag/v1.2-android13)** |
+| **Free Release** | **H96 Max V58** | RK3588 | Android 14 Initial Build (`Kernel 6.1.75`) | 🛠️ **Final Fixes Today (Preview on [Telegram](https://t.me/+ibukiBpcnVNkOWFh))** |
 | **Milestone 1** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 14 AOSP — Station M3 Port (`Kernel 6.1.75`) | 🔄 **Active Goal on [Ko-fi](https://ko-fi.com/karmarrara)** |
 | **Milestone 2** (`US$ 200 / R$ 1.100`) | **Firefly Station M3** | RK3588S | Android 14 AOSP — Native Build (`Kernel 6.1.75`) | 🔒 Separate Goal |
 | **Milestone 3** (`US$ 200 / R$ 1.100`) | **H96 Max V58** | RK3588 | Android 16 Final Build (`Kernel 6.1.145`) | 🔒 Separate Goal |
@@ -25,20 +27,38 @@ High-performance, debloated, and hardware-tuned custom Android ROMs built from t
 
 ---
 
-## 🎯 Community Funding Goal
+## 📥 Free Downloads
 
-Developing, reverse-engineering HALs/drivers, patching Codec2 binaries, and maintaining multi-OS builds requires dedicated hardware and tooling. Releases are unlocked milestone by milestone as each community goal is reached:
+### H96 Max V58 — Android 13 (v1.2)
+All 4 variants are available directly on [**GitHub Releases (`v1.2-android13`)**](https://github.com/Karmarrara43/rk3588-custom-android/releases/tag/v1.2-android13):
+- `H96_Max_V58_Android13_Standard 1.2.7z` — Balanced daily / IPTV build (Non-Root)
+- `H96_Max_V58_Android13_Standard_Root 1.2.7z` — Balanced build + Native SU 6755
+- `H96_Max_V58_Android13_Overclock_UltraGaming 1.2.7z` — 2.4/1.8 GHz CPU, 1.0 GHz GPU, 2112 MHz DMC (Non-Root)
+- `H96_Max_V58_Android13_Overclock_UltraGaming_Root 1.2.7z` — Overclock UltraGaming + Native SU 6755
 
-- **Active Goal (Milestone 1):** `US$ 200 / R$ 1.100` — Unlocks **Android 14 (Station M3 Port)** for **H96 Max V58**
-- **International Support (PayPal / Card via Ko-fi):** [ko-fi.com/karmarrara](https://ko-fi.com/karmarrara)
-- **Brazil Support (Pix):** *Available in the YouTube video descriptions & LivePix QR*
+### H96 Max V58 — Android 14 Initial Build (v1.2)
+- An early build is available on the [Telegram Files Channel](https://t.me/+ibukiBpcnVNkOWFh). Final controller & audio booster fixes are being applied before uploading the `.7z` packages to GitHub Releases.
+
+> 💡 **Before flashing:** Watch the [Android 13 Showcase on YouTube](https://youtu.be/e73pvn6xnYI) and join our [Telegram Community Chat](https://t.me/+Th3ZPWHJgh3iAgC1) if you have any questions or want to share feedback!
 
 ---
 
-## 📥 Free Downloads
+## 🤝 Hardware Donations, Sponsorship & Credits
 
-- **H96 Max V58 — Android 13 (v1.2):** *Download link will be added here (also check the Telegram link in the YouTube description)*
-- **H96 Max V58 — Android 14 Initial Build (v1.2):** *Download link will be added here (also check the Telegram link in the YouTube description)*
+Developing, reverse-engineering drivers, and testing low-level Android ports requires physical hardware on the bench:
+- Recently, my **Firefly Station M3** suffered a fatal **PMIC short circuit**, leaving me without that board for further testing.
+- **Special Thanks:** A huge thank you to **André** for generously sending the **H96 Max V58 TV Box** so this project could keep moving forward!
+- **Want to help with hardware?** If you or a company/community member would like to donate or send an **RK3588 / RK3588S** TV Box or SBC (such as a Station M3 or similar boards) so I can port Android 13/14/16 to new devices, please reach out directly on our [Telegram Group](https://t.me/+Th3ZPWHJgh3iAgC1) or [Discord](https://discord.com/invite/EuXhEVx5gk).
+
+---
+
+## 🎯 Community Funding Goal
+
+Releases are unlocked milestone by milestone as each community goal is reached:
+
+- **Active Goal (Milestone 1):** `US$ 200 / R$ 1.100` — Unlocks **Android 14 (Station M3 Port)** for **H96 Max V58**
+- **International Support (PayPal / Card via Ko-fi):** [ko-fi.com/karmarrara](https://ko-fi.com/karmarrara)
+- **Brazil Support (LivePix):** [livepix.gg/karmarrara](https://livepix.gg/karmarrara)
 
 ---
 
