@@ -125,6 +125,8 @@ Releases are unlocked milestone by milestone (`US$ 200 / R$ 1.100` each) as each
 - **S/PDIF / Bitstream Routing:** `spdif_chk` service monitors `/data/system/rt_audio_config.xml` and reapplies `rockchip_audio_setting` after boot and standby wake.
 - **AV1 Decoder Bitrate Limit (`c2.rk.av1.decoder`):** Raised `media_codecs_c2_base.xml` cap from 20 Mbps to **120 Mbps** (`1-120000000`) for smooth high-bitrate 4K60 playback.
 - **`init.rockchip.rc` & `rild` Cleanup:** Fixed `#onesht` syntax typo to `oneshot`, disabled unused cellular modem daemon `rild.rc`, and set `sys.usb.config=none`.
+- **Xbox Series X|S Bluetooth (`Vendor_045e_Product_0b13.kl`):** Fixed inverted axis mapping after full `.kl` controller audit (PS3/PS4/PS5, Xbox 360/One/Series USB, Switch Pro, 8BitDo, and Twin USB PS2 verified).
+- **Screensaver:** Fixed screensaver functionality.
 
 ---
 
