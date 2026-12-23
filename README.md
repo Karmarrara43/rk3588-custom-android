@@ -102,31 +102,41 @@ Releases are unlocked milestone by milestone (`US$ 200 / R$ 1.100` each) as each
 **Variants:** `Standard` | `Standard_Root` | `Overclock_UltraGaming` | `Overclock_UltraGaming_Root`  
 **Build ID:** `H96_Max_V58_by_Karmarrara release-keys (UQ1A.240205.004.B1)`
 
+#### New Additions (v1.2)
+- **XtMapper v2.6.1 with Boot Auto-Authentication (Root & Non-Root):**
+  - Native `xtmapper_srv` service integrated into `/vendor/etc/init/rild.rc` running as `shell` (`u:r:shell:s0`) on `127.0.0.1:28765`.
+  - Keyboard, mouse, and controller keymapping works immediately after boot without Shizuku or manual ADB commands, with `SYSTEM_ALERT_WINDOW` and `POST_NOTIFICATIONS` pre-granted.
+- **Native RamCleaner (1-Click Memory Cleanup):**
+  - Custom built-in app that terminates background processes to free real RAM (showing free & reclaimed MB) while automatically preserving the default Launcher, `XtMapper`, and `WifiDisplay`.
+- **Always-On TV Box Mode & Stable USB:**
+  - Disables Doze/sleep (`stay_on_while_plugged_in=7`, `screen_off_timeout=2147483647`, `app_standby_enabled=0`, `deviceidle off`) and Wi-Fi power saving (`iw wlan0 set power_save off`).
+  - Disables USB Autosuspend (`autosuspend=-1`, `power/control=on` on all USB ports) to prevent disconnects on controllers, mice, keyboards, and USB DACs.
+
 #### Implementations
 - **Performance Profiles & App Bundle:**
-  - *Standard:* `schedutil` / `simple_ondemand` / `dmc_ondemand`.
-  - *Overclock UltraGaming:* **2.4/1.8 GHz CPU**, **1.0 GHz GPU**, DMC Performance, `vm.swappiness=0`, `4 GB ZRAM`, and `0.0` animations.
-  - Pre-installed bundle: `ATVLauncher`, `ProjectivyLauncher`, `NovaPlayer`, `DocumentsUI`, and unrestricted `PackageInstaller`.
+  - *Standard:* `schedutil` / `simple_ondemand` / `dmc_ondemand` for lower temps and 24/7 IPTV/streaming.
+  - *Overclock UltraGaming:* **2.4/1.8 GHz CPU**, **1.0 GHz GPU (`1000000000 Hz`)**, DMC Performance, `vm.swappiness=0`, `4 GB ZRAM`, and `0.0` animations.
+  - Pre-installed bundle: `ATVLauncher`, `ProjectivyLauncher`, `Nova Video Player` (`org.courville.nova`), runtime-mounted modified `TvSettings`, `DocumentsUI`, and unrestricted `PackageInstaller`.
 - **WiFi Display (Miracast Send & Receive):**
   - *Receiver (Sink):* Ported Rockchip's native `WifiDisplay` (`com.rockchip.wfd`) from stock Android 12 into `/system/priv-app/WifiDisplay/` with `CONFIGURE_WIFI_DISPLAY` whitelisted (`privapp-permissions-com.rockchip.wfd.xml`). Built custom native shims (`libws.so` for `libgui.so` ARM64 x8 trampolines + `getActiveDisplayMode` buffer protection, and `libwfd_sf.so` for `AHandler::deliverMessage` ABI compatibility on Android 14), tested live with **Samsung Smart View**.
   - *Sender (Source):* Enabled via `persist.debug.wfd.enable=1` in `/vendor/build.prop`.
 - **SmartTube 32.80 Pre-installed & Fixed:** Integrated in `/system/app/SmartTube/` with all 4 `arm64` native libraries extracted to `lib/arm64/` (`libj2v8.so`, `libcronet.105.0.5195.68.so`, `libconscrypt_jni.so`, `libglide-webp.so`), eliminating the `libj2v8.so not found` error.
 - **Audio Booster (+20 dB) via Init:** `/system/etc/init/audioboost.rc` starts `ab_audioboost_12.jar` (`AudioBoost 2000`) automatically on `sys.boot_completed=1` inside the system linker namespace, boosting HDMI and S/PDIF output.
 - **KarmarraraLog (`logcat` + `dmesg`):** Pre-installed `com.karmarrara.logcat` with `READ_LOGS` and `WRITE_EXTERNAL_STORAGE` granted at boot, paired with `dmesg_restrict=0` in `init.insmod.sh` for full kernel log capture.
-- **Full Controller Support (`Kernel 6.1.75` + 181 Keylayouts):**
-  - Native Kernel 6.1.75 HID/X-Input drivers (`hid-playstation`, `xpad`, `hid-nintendo`) paired with **181 keylayout (`.kl`) files** in `/system/usr/keylayout/` (including Xbox Series X|S `Vendor_045e_Product_0b13.kl` and Twin USB PS2 / DragonRise `Vendor_0810_Product_0001.kl` & `0003.kl`).
-  - *Compatible Controllers (USB & Bluetooth):* **PS5 DualSense / Edge**, **PS4 DualShock 4 (v1/v2)**, **PS3 DualShock 3 / Sixaxis**, **Xbox Series X|S**, **Xbox One / One S / Elite**, **Xbox 360** (wired & wireless receiver), **Nintendo Switch Pro**, **Twin USB PS2 / DragonRise**, **8BitDo**, **Logitech**, **SteelSeries**, **Valve Steam Controller**, and **Google Stadia**.
-- **Visual Identity, FD650 Display & Boot Tweaks:** Custom `ANDROID 14 ATV` boot logo & `bootanimation.zip`, 24h FD650 front clock with DPMS standby LED shutoff (`work-led`, `net-green`, `net-red`), disables unused stock apps (`camera2`, `calculator2`, `soundrecorder`), enables virtual keyboard alongside physical keyboards, enables `ADB TCP (5555)`, and defaults first boot to `1920x1080@60`.
+- **Full Controller Support (`Kernel 6.1.75` + 178+ Keylayouts):**
+  - Built-in Kernel 6.1.75 drivers (`CONFIG_HID_PLAYSTATION=y`, `CONFIG_HID_SONY=y`, `CONFIG_JOYSTICK_XPAD=y`, `CONFIG_HID_NINTENDO=y`) paired with **178 base `.kl` files** in `/system/usr/keylayout/` + injected keylayouts (`Vendor_0810_Product_0001.kl`, `Vendor_0810_Product_0003.kl`, `Twin_USB_Joystick.kl`, `Vendor_045e_Product_0b13.kl`).
+  - *Compatible Controllers (USB & Bluetooth):* **PS5 DualSense (`0ce6`) / Edge (`0df2`)**, **PS4 DualShock 4 (`05c4`/`09cc`/`0ba0`)**, **PS3 DualShock 3 / Sixaxis (`0268`)**, **Xbox Series X|S (`0b12`/`0b13`)**, **Xbox One / One S / Elite (`02d1`–`02fd`)**, **Xbox 360 (`028e`/`028f`/`02a1`)**, **Nintendo Switch Pro (`057e:2009`)**, **8BitDo (`2dc8:6101`)**, **Twin USB PS2 / DragonRise (`0810:0001`/`0003`)**, **GameSir**, **PowerA**, **PDP**, **Razer**, **Hori**, **Logitech**, **SteelSeries**, **Steam Controller**, and **Google Stadia**.
+- **Visual Identity, FD650 Display & Connectivity:** Custom `ANDROID 14 ATV` boot logo & `bootanimation.zip`, 24h FD650 front clock (`GPIO 119/120` with wake_lock) + DPMS standby LED shutoff (`work-led`, `net-green`, `net-red`), Wi-Fi 6 & BT drivers (`bcmdhd`, `aic8800`, `cyw88459`, `skw`), virtual keyboard enabled alongside physical keyboards (`show_ime_with_hard_keyboard=1`), `ADB TCP (5555)` without confirmation prompt, and `1920x1080@60Hz` default boot resolution.
 
 #### Fixes
+- **Legacy APK Installation (No SDK Block):** Modified `PackageInstaller` + `ro.build.version.min_supported_target_sdk=1` with automatic `--bypass-low-target-sdk-block` support.
 - **USB Gadget HAL (`IUsbGadget`) UDC Spam & FallbackHome Deadlock:** Binary patch on `android.hardware.usb.gadget-service.rockchip` returning `Status::SUCCESS` without touching UDC + blocking `mount functionfs adb` in `init.rk30board.usb.rc`.
 - **Custom DTB (`h96_v58_a14_v12.dtb`):** Fixes CMA memory reservation and GICv3-ITS interrupt addressing (> 4 GB RAM) on Kernel 6.1.75.
-- **Gigabit Ethernet (`realtek.ko`):** Embedded and loaded cleanly at boot via `init.insmod.sh`.
-- **S/PDIF / Bitstream Routing:** `spdif_chk` service monitors `/data/system/rt_audio_config.xml` and reapplies `rockchip_audio_setting` after boot and standby wake.
+- **Gigabit Ethernet (`realtek.ko` / `RTL8211F`):** Loads `realtek.ko` at boot and automatically switches from Generic PHY to native `RTL8211F` (`stmmac-1:01`) for full Gigabit stability.
+- **S/PDIF / Bitstream Routing:** `spdif_chk` service monitors `/data/system/rt_audio_config.xml` and reapplies `rockchip_audio_setting` after boot and HDMI DPMS wake.
 - **AV1 Decoder Bitrate Limit (`c2.rk.av1.decoder`):** Raised `media_codecs_c2_base.xml` cap from 20 Mbps to **120 Mbps** (`1-120000000`) for smooth high-bitrate 4K60 playback.
-- **`init.rockchip.rc` & `rild` Cleanup:** Fixed `#onesht` syntax typo to `oneshot`, disabled unused cellular modem daemon `rild.rc`, and set `sys.usb.config=none`.
-- **Xbox Series X|S Bluetooth (`Vendor_045e_Product_0b13.kl`):** Fixed inverted axis mapping after full `.kl` controller audit (PS3/PS4/PS5, Xbox 360/One/Series USB, Switch Pro, 8BitDo, and Twin USB PS2 verified).
-- **Screensaver:** Fixed screensaver functionality.
+- **`init.rockchip.rc`, `rild` & Debloat:** Fixed `#onesht` syntax typo, repurposed `rild.rc` cleanly, disabled unused stock apps (`Camera2`, `Calculator2`, `SoundRecorder`), and set `sys.usb.config=none`.
+- **Xbox Series X|S Bluetooth (`Vendor_045e_Product_0b13.kl`) & Screensaver:** Fixed inverted axis mapping and screensaver functionality.
 
 ---
 
