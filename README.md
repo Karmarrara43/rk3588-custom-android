@@ -75,23 +75,35 @@ Releases are unlocked milestone by milestone (`US$ 200 / R$ 1.100` each) as each
 
 ### 1. Android 13 (v1.2) — `Kernel 5.10.160` (Free Release)
 
-**Variants:** `Standard` | `Standard_Root` (Native SU 6755) | `Overclock_UltraGaming` | `Overclock_UltraGaming_Root`
+**Variants:** `Standard` | `Standard_Root` (Native SU 6755) | `Overclock_UltraGaming` | `Overclock_UltraGaming_Root`  
+**Build ID:** `H96 Max V58 by Karmarrara`
 
 #### Implementations
 - **Standard vs. Overclock UltraGaming Profiles:**
-  - *UltraGaming:* Locks CPU to **2.4 GHz (Big) / 1.8 GHz (Little)**, Mali GPU to **1.0 GHz**, and DMC memory to **2112 MHz**, with `vm.swappiness=0` and `4 GB ZRAM` for maximum gaming/emulation performance.
+  - *UltraGaming:* Locks CPU to **2.4 GHz (Big) / 1.8 GHz (Little)**, Mali GPU to **1.0 GHz (`1000000000 Hz`)**, and DMC memory to **2112 MHz**, with `vm.swappiness=0` and `4 GB ZRAM` (`zram0`) for maximum gaming/emulation performance.
   - *Standard:* Balanced governors (`schedutil` / `simple_ondemand` / `dmc_ondemand`) for cool, silent 24/7 streaming and IPTV.
-- **Full Gamepad & Controller Support (Kernel 5.10.160 Backports):**
-  - Custom kernel modules loaded at boot: `hid_playstation_v6.ko` (Linux 6.1 backport) and `xpad_v6.ko` (Linux 6.6 backport with 84 USB device aliases).
-  - **181 expanded keylayouts (`.kl`)** including `0810:0001` / `0810:0003` Twin USB / PS2 adapters, PS5 DualSense/Edge, PS4 DualShock 4, PS3 Sixaxis, Xbox Series/One/360, Switch Pro, 8BitDo, GameSir, Logitech, Razer, Hori, and Steam Controller.
-- **+20 dB Digital Audio Boost & Output Manager:**
-  - `ab_audioboost_12.jar` applies **+20 dB (2000 mB)** digital gain at boot, fixing low stock volume on TVs and soundbars, plus a built-in HDMI / S/PDIF switcher.
-- **Front LED Display (FD650):** GPIO 119/120 daemon initializes the 24h clock (`America/Sao_Paulo`) at boot and controls panel LEDs.
-- **Immersive Fullscreen Mode:** `qemu.hw.mainkeys=1` + `immersive.full=*` hides bottom navigation and top status bars for uninterrupted IPTV and gaming (with a native toggle in *Settings -> Display*).
-- **Pre-installed Utilities & Connectivity:** Stock `DocumentsUI` (`MANAGE_DOCUMENTS` enabled for emulator ROM folder access), `SmartTube 32.80` (with extracted `arm64` native libs preventing `libj2v8.so` crashes), `KarmarraraLog` (`dmesg` + `logcat` collector), `Projectivy Launcher`, `ADB over TCP/IP` (port `5555`), `0.0` UI animation scales, Gigabit Ethernet (`RTL8211F`), Wi-Fi 6 & BT (`AP6275P`), and `HDMI-CEC`.
+- **Full Gamepad & Controller Support (`Kernel 5.10.160` Backports + DualSense Fix):**
+  - Custom kernel modules loaded at boot: `hid_playstation_v6.ko` (Linux 6.1/6.6 backport) and `xpad_v6.ko` (Linux 6.6 backport with 84 USB device aliases).
+  - **PS5 DualSense Fix (USB & Bluetooth on Kernel 5.10.160):**
+    - Handles Bluetooth CRC32 packet failures (`reportID 9/32/5` and input reports) in the Android BT stack, eliminating error `-84`.
+    - Protects sensor calibration (gyro/accelerometer) and disables sysfs LEDs/lightbar registration incompatible with Kernel 5.10.160, eliminating USB error `-22` and pairing freezes.
+  - **181 expanded keylayouts (`.kl`)** in `/system/usr/keylayout/` including PS5 DualSense / Edge, PS4 DualShock 4 (v1/v2), PS3 DualShock 3 / Sixaxis, Xbox Series X|S (USB/BT), Xbox One / One S / Elite, Xbox 360 (wired & wireless receiver), Nintendo Switch Pro, Twin USB PS2 / DragonRise (`0810:0001` / `0810:0003`), GameSir, 8BitDo, PowerA, PDP, Razer, Hori, Mad Catz, Nacon/Bigben, Thrustmaster, ShanWan, SteelSeries Stratus/Duo, Logitech, Steam Controller, Google Stadia, ASUS, and Amazon Fire.
+  - > ⚠️ **Tip for PS5 DualSense & Controllers with Built-in Audio (USB):** When connecting via USB cable, Android may route TV/game audio to the controller's built-in speaker/jack. Enable **"Disable USB audio routing"** (*Desativar roteamento de áudio USB*) under **Settings → Developer Options** to keep audio playing through HDMI/S/PDIF!
+- **XtMapper v2.6.1 with Boot Auto-Authentication (Root & Non-Root):**
+  - Native `xtmapper_srv` service integrated at boot running as `shell`, enabling keyboard, mouse, and controller keymapping immediately without Shizuku or manual ADB commands.
+- **Native RamCleaner (1-Click Memory Cleanup):**
+  - Built-in app to terminate background apps and free real RAM while automatically preserving the default Launcher, `XtMapper`, and `WifiDisplay`.
+- **Always-On TV Box Mode & Stable USB:**
+  - Disables sleep/Doze (`stay_on_while_plugged_in=7`, `screen_off_timeout=2147483647`), sets `usb autosuspend=-1`, and enables kernel logs (`dmesg_restrict=0`).
+- **+20 dB Digital Audio Boost & AudioOutput:**
+  - `AudioBoost 2000` applies **+20 dB** digital gain at boot for HDMI and S/PDIF outputs, plus a built-in `AudioOutput` switcher.
+- **Front LED Display (FD650):** GPIO 119/120 daemon initializes the 24h clock (`America/Sao_Paulo`) at boot and turns off LEDs automatically during HDMI DPMS standby.
+- **Immersive Fullscreen Mode:** `qemu.hw.mainkeys=1` + `immersive.full=*` hides bottom navigation and top status bars (24dp) for uninterrupted IPTV and gaming (toggleable in *Settings → Display → Hide system bar*).
+- **Pre-installed Utilities & Connectivity:** Stock `DocumentsUI` (`MANAGE_DOCUMENTS` enabled), `SmartTube 32.80` (with extracted `arm64` native libs preventing `libj2v8.so` crashes), `KarmarraraLog` (`logcat` + `INPUT DEVICES` + `KERNEL DMESG` with `READ_LOGS` & storage pre-granted), `Projectivy Launcher`, custom U-Boot/Kernel boot logo & animation (`H96 MAX V58 • ANDROID 13 • RK3588`), `ADB over TCP/IP` (port `5555`), `0.0` UI animation scales, Gigabit Ethernet (`RTL8211F` 1Gbps/Full), Wi-Fi 6 & BT (`AP6275P`), and `HDMI-CEC` (`H96-HDMI-CEC`).
 
 #### Fixes
-- **True Fullscreen HDR10 (BT.2020 / ST2084) on MediaCodec / CCodec:** Binary patch in `android.hardware.media.c2@1.1-service` (`dlopen` + `dlsym` on `libcodec2_rk_store.so`) and `libcodec2_hidl@1.0.so`, resolving `Could not describe raw.color` and unlocking true hardware HDR10 in SmartTube, Chrome, and ExoPlayer.
+- **PS5 DualSense (USB `-22` & Bluetooth `-84` / Pairing Freeze):** Fixed CRC32 handling, sensor calibration guard, and incompatible sysfs lightbar registration on Kernel 5.10.160.
+- **True Fullscreen HDR10 (BT.2020 / ST2084) on MediaCodec / CCodec:** Binary patch in `android.hardware.media.c2@1.1-service` (`dlopen` + `dlsym` on `libcodec2_rk_store.so`) and `libcodec2_hidl@1.0.so`, resolving `Could not describe raw.color` and unlocking true hardware HDR10 (`DrmHwcLayer hdr=1` at 1080p60 & 4K60) in SmartTube, Chrome, and ExoPlayer.
 - **AV1 10-bit Corruption:** Updated `libcodec2_rk_component.so` + `libmpp.so` to eliminate pink/green macroblock artifacts.
 - **HDMI 60Hz Auto-Detect:** Automatic support for `3840x2160@60`, `1920x1080@60`, and `1280x720@60`.
 
