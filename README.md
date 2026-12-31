@@ -4,6 +4,8 @@ High-performance, debloated, and hardware-tuned custom Android ROMs built from t
 
 - 📺 **YouTube Channel (Subscribe & Comment!):** [youtube.com/@karmarrara](https://www.youtube.com/@karmarrara)
 - 🎬 **Android 13 v1.2 Showcase (H96 Max V58):** [youtu.be/e73pvn6xnYI](https://youtu.be/e73pvn6xnYI)
+- 🎬 **Android 16 Showcase (Orange Pi 5):** [youtu.be/m9IFFpuyqdA](https://youtu.be/m9IFFpuyqdA)
+- 🎬 **Android 16 Showcase (Orange Pi 5 Plus + HDMI-IN Capture):** [youtu.be/nqQ--At6-DU](https://youtu.be/nqQ--At6-DU)
 - 🎬 **Roadmap & Overview (Android 16 / 14 / 13 + Station M3):** [youtu.be/sIzPjixKA5w](https://youtu.be/sIzPjixKA5w)
 - 📢 **Telegram Community Chat (Support & Q&A):** [Join Telegram Group](https://t.me/+Th3ZPWHJgh3iAgC1)
 - 📁 **Telegram Files & Tutorials Channel:** [Open Channel](https://t.me/+ibukiBpcnVNkOWFh)
@@ -177,6 +179,87 @@ Releases are unlocked milestone by milestone (`US$ 200 / R$ 1.100` each) as each
 - **UDC `g1` Kernel Spam:** Completely disabled `g1` gadget and `functionfs adb` across `init.rk30board.usb.rc`, `init.rockchip.rc`, and `init.rk3588.rc`, eliminating `dmesg` spam while keeping ADB over TCP/IP (`5555`).
 - **Factory Reset (`init_user0_failed`):** Updated `recovery.img` (`recovery.fstab`) to format `/data` as `ext4` with `fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized`, `quota`, and `reservedsize=128M`.
 - **Boot Fix (CMA + GICv3-ITS > 4 GB):** Patched DTB packed into `resource.img` for GKI 6.1.145.
+
+---
+
+> ⚠️ **Release & Download Notice (Orange Pi 5 & Orange Pi 5 Plus — Android 16):**  
+> Both **Android 16** builds below are already complete and validated on real hardware. To unlock and release these firmware downloads to the public, please continue supporting the subscriber **Milestones** in the [**Supported Devices & Release Roadmap**](#-supported-devices--release-roadmap) and [**Community Funding Goal**](#-community-funding-goal) sections above via [**Ko-fi**](https://ko-fi.com/karmarrara) or [**LivePix**](https://livepix.gg/karmarrara).
+
+---
+
+### 5. Orange Pi 5 (`RK3588S`) — Android 16 (v1.2) — `Kernel GKI 6.1.145`
+
+📺 **Video Showcase:** [**Watch Orange Pi 5 Android 16 Showcase on YouTube**](https://youtu.be/m9IFFpuyqdA)
+
+[![Orange Pi 5 Android 16 Showcase](https://img.youtube.com/vi/m9IFFpuyqdA/maxresdefault.jpg)](https://youtu.be/m9IFFpuyqdA)
+
+**Variants (4 total):**
+- **NVMe — Flash via RKDevTool (2 variants):**
+  - `OrangePi5_Android16_DualWiFiBT_Root_v1.2.img` — Native Root (`/vendor/bin/su` + `vendor.rshd`) + all fixes
+  - `OrangePi5_Android16_DualWiFiBT_NoRoot_v1.2.img` — Non-Root (`ro.secure=1`, `ro.debuggable=0`) — ready for *Night Crows* and anti-root games
+- **MicroSD — Direct flash via BalenaEtcher (2 variants):**
+  - `OrangePi5_Android16_DualWiFiBT_SD_Root_v1.2.img` — Native Root + all fixes
+  - `OrangePi5_Android16_DualWiFiBT_SD_NoRoot_v1.2.img` — Non-Root — ready for *Night Crows* and anti-root games
+
+#### Critical Fixes
+- **Dual Wi-Fi + Bluetooth USB Plug & Play (2 Full Chipsets):**
+  - **AIC8800D80 (`1111:1111` → `a69c:8d80` → `a69c:8d81`):** Integrated static ARM64 binary `/vendor/bin/aic_modeswitch` to exit CD-ROM mode automatically using the specific SCSI CBW (`FD...F2`); GKI 6.1.145 modules (`aic_load_fw.ko`, `aic8800_fdrv.ko`, `aic_btusb.ko` compiled with CFI + Shadow Call Stack) + 15 firmwares; native P2P on `p2p-dev-wlan0` with 5 GHz (`BR`) support.
+  - **Realtek RTL8821CU (`0bda:c820`):** Recompiled `8821cu.ko` for GKI 6.1.145 with `CONFIG_CONCURRENT_MODE` (`ifname=wlan0 if2name=p2p0`) and `.ndo_siocdevprivate` routed to `rtw_ioctl` (fixing `SET_AP_WPS_P2P_IE 2`), plus `rtk_btusb.ko` for Bluetooth.
+  - **Universal Bluetooth HAL (`libbt-vendor-usb.so`):** Auto-detects `/dev/aicbt_dev` or `/dev/rtkbt_dev` (`0666` + SELinux `hci_attach_dev` via `ueventd.rc`) and restarts `android.hardware.bluetooth@1.0-service` on post-boot hot-plug.
+  - **Wi-Fi HAL (`librkwifi-ctrl.so`):** Updated VID:PID table (`0bda:c820` → Realtek / `a69c:8d81` → AIC8800) and automatic cleanup of `p2p_no_group_iface=1` in `p2p_supplicant.conf` when switching dongles.
+- **WifiDisplay / Miracast (`com.rockchip.wfd`) 100% Working:** Validated live with **Samsung Smart View** (1080p video + audio) on **both** dongles (`AIC8800D80` via `p2p-dev-wlan0` and `RTL8821CU` via `p2p0`) with clean WFD IE injection and RTSP `TEARDOWN`.
+- **Always-On TV Box Mode & Stable USB:** Sleep/Doze disabled (`deviceidle disable`, `app_standby_enabled=0`, `stay_on_while_plugged_in=7`, `screen_off_timeout=2147483647`, `screensaver_enabled=0`), `usbcore/parameters/autosuspend=-1`, `power/wakeup=disabled` in standby, and `dmesg_restrict=0`.
+- **USB-C 3.1 Host + White USB 2.0 Port Enabled in DTS (`opi5_a16.dtb`):** `usb@fc000000` (`usbdrd3_0`) switched from `dr_mode="otg"` to `dr_mode="host"` (removed `usb-role-switch`) and `vbus5v0_typec` locked `always-on`/`boot-on` — activating 2x USB 3.0 controllers (`5000 Mbps`, `usb2` + `usb6`) and the white USB 2.0 port natively without a hub, while keeping Maskrom/Loader mode intact.
+- **ES8388 Audio (+9 dB HW) + Mic / P3 Capture Fix (`4ch → 2ch`):** Raised analog gain in `audio.primary.rk30board.so` from 27 (`-4.5 dB`) to 33 (`+4.5 dB`, `0x1b → 0x21`) with persistent `fix_es8388()` guard; fixed hardcoded 4-channel capture (`offset 0x28e4c: mov w9, #0x4 → #0x2`) eliminating `pcm_open() failed: Invalid argument`; locked `ADC Data Select` to `Left Left` (`tinymix 35 1`); onboard mic validated via `tinycap` (`0.0 dBFS` peak).
+- **HDMI Audio Stutter/Delay Fix:** Tuned `hdmi` profile in `audio_policy_configuration.xml` (PCM 16-bit & IEC61937 up to 192 kHz / 7.1).
+- **MIPI-CSI Cameras & Video Outputs (`opi5_a16.dtb`):** Enabled `ovti,ov13850` / `ovti,ov13855` + `rkisp-vir` + `vm149c`, plus HDMI Out and USB-C DisplayPort.
+- **Remote Control, Voice & TV Keyboard:** H96 Max V58 remote + SmartTube voice search working; `LeanKeyboard` set as default IME at boot with `show_ime_with_hard_keyboard=1`.
+- **KarmarraraLog (Orange Pi 5 Edition):** Recompiled & signed for full `logcat` (`main/system/crash/events/kernel`) + `dmesg` collection even on Non-Root builds.
+
+#### Implementations & Performance
+- **AudioBoost 2000 (+20 dB Digital):** Persistent `vendor.audioboost` service at boot.
+- **Visual Identity & Pre-installed Bundle:** Custom Orange Pi 5 boot logo (`1920x1080x24`), 24fps bootanimation, `Build ID: OrangePi5_by_Karmarrara`, `SmartTube`, `WifiDisplay`, `XtMapper v2.6.1`, `RamCleaner`, `LeanKeyboard`, and `KarmarraraLog`.
+- **Connectivity & Hardware:** Gigabit Ethernet (`YT8531C`), Dual Wi-Fi/BT USB, Miracast 1080p, 2x USB 3.0 + USB 2.0, HDMI + ES8388 P2/P3 audio, MIPI-CSI, HDMI & USB-C DP, standby `status_led` shutoff, and `ADB TCP (5555)`.
+- **Performance:** `0.0` UI animation scales, CPU Little (`A55`) up to **1.8 GHz**, Big (`A76`) unlocked up to **2.4 GHz**, GPU `Mali-G610` up to **1.0 GHz (`simple_ondemand`)**, `vm.swappiness=0`, and PCIe/NVMe modules in `first_stage_ramdisk`.
+- **Development Time:** ~25 hours of porting & validation (`28/12 13:04 → 29/12 13:54`).
+
+---
+
+### 6. Orange Pi 5 Plus (`RK3588`) — Android 16 (v1.0.8) — `Kernel GKI 6.1.145`
+
+📺 **Video Showcase:** [**Watch Orange Pi 5 Plus Android 16 + HDMI-IN Capture Showcase on YouTube**](https://youtu.be/nqQ--At6-DU)
+
+[![Orange Pi 5 Plus Android 16 Showcase](https://img.youtube.com/vi/nqQ--At6-DU/maxresdefault.jpg)](https://youtu.be/nqQ--At6-DU)
+
+**Firmware (eMMC — RKDevTool):**
+- `OrangePi5Plus_Android16_Root_v1.0.8.img` — Android 16 (`BP2A.250605.031.A3`), Kernel GKI `6.1.145`, native Root (`/vendor/bin/su` + `vendor.rshd`), `ADB TCP (5555)`, full `16 GB LPDDR4X` + `256 GB eMMC` + `NVMe PCIe 3.0 x4` support, and synchronized `boot.img` & `recovery.img` (preserves DTB, AV1, boot logo, permissions, and system apps even after Factory Reset).
+
+#### Exclusive Highlight: HDMI-IN Capture & KarmarraraCapture
+- **KarmarraraCapture (Custom Native App by Karmarrara):**
+  - Built specifically for the Orange Pi 5 Plus **HDMI-IN (`rk_hdmirx`)** port with a dark Neon UI and custom "KC" icon.
+  - **Hardware RK3588 Recording (`MediaCodec` + `MediaMuxer` @ 60 FPS):** `MP4 H.264 (AVC)` and `MP4 H.265 (HEVC)` at `1080p60`, `2K / Quad HD 1440p60` (via `EglScaler` GPU), and `4K UHD 2160p60`, adjustable bitrate up to **50 Mbps**, live Zoom/Framing, and Fullscreen mode with auto-hiding HUD.
+  - **Auto Audio/Video Sync (`vendor.opi5p_daemon`):** Real-time monitoring of HDMI-IN sample rates (`32 / 44.1 / 48 kHz` with automatic `88.2 / 96 kHz` conversion) synchronized to the same video PTS clock, plus live **HDMI-IN Audio Passthrough** toggle.
+  - **Full-Range PNG Screenshots:** Instant PNG capture with `Limited → Full Range` color expansion.
+  - **Built-in IR Receiver Toggle:** 1-tap bind/unbind of `febf0030.pwm` without Root prompts to prevent remote-control conflicts when capturing external TV Boxes.
+  - **Instant Media Indexing (`MediaScannerConnection`):** All recordings and screenshots saved in `/sdcard/Download/KarmarraraCapture/` appear immediately in Gallery and Nova Video Player.
+- **Deep HDMI-IN (`rk_hdmirx`) Driver & Hardware Fixes:**
+  - **Progressive-Only HDMI 2.0 EDID (600 MHz):** Rewrote `rockchip-hdmirx.ko` EDID tables removing interlaced modes (`480i` / `576i` / `1080i`) and forcing `edid=2` at boot (prevents stretched/cropped 1080i on TV Boxes, consoles, and EmuELEC).
+  - **Zero-Ghosting Pipeline (`hdmi_config.xml`):** Configured `NumVideoBuffers="4"`, `MaxJpegBufferSize="12145728"`, and `Orientation="0"`, eliminating ghosting in 60 FPS games.
+  - **5V Hotplug Fix & HAL Watchdog:** Fixed `hdmirx-det` (`GPIO1_C6`) from pull-up to pull-down in DTB (eliminating `/dev/video20` error loops with no cable connected) + automatic HDMI Camera HAL restart on abrupt resolution changes.
+
+#### Default Apps, Permissions & Controllers (v1.0.8)
+- **Nova Video Player v6.6.16 (Permanent Default Video Player):** Integrated in `/system/app/NovaPlayer/` with all 22 `arm64` native libs and RK3588 HW decoding (`C2RKMpiDec`), set as default for all `video/*` formats (`1080p60`/`2K60`/`4K60` HEVC, AVC, AV1, SMB/DLNA).
+- **Fossify Gallery v1.14.3 (Permanent Open-Source Gallery):** Integrated in `/system/app/FossifyGallery/` (12 `arm64` libs) as default for `image/*`; removed `FilesGoogle.apk` and `otaupdate.apk`.
+- **Automatic Boot Permission Grant (`opi5p_boot_init` / `opi5p_grant_perms.sh`):** Auto-grants runtime & AppOps permissions (`MANAGE_EXTERNAL_STORAGE`, `MANAGE_MEDIA`, `SYSTEM_ALERT_WINDOW`, `REQUEST_INSTALL_PACKAGES`, `CAMERA`, `RECORD_AUDIO`, `READ_LOGS`, `DUMP`, `POST_NOTIFICATIONS`, `READ_MEDIA_*`, Bluetooth, Wi-Fi) at boot and after Factory Reset.
+- **Full Controller Support (`Kernel GKI 6.1.145` + 181 Keylayouts) & XtMapper v2.6.1:** Built-in `CONFIG_HID_PLAYSTATION`, `HID_SONY`, `JOYSTICK_XPAD`, `HID_MICROSOFT`, `HID_NINTENDO`, `HID_LOGITECH`, `HID_STEAM` + `xtmapper_srv` auto-auth at boot.
+
+#### Critical Hardware Fixes & Performance
+- **Hardware AV1 Decoding Enabled (`4K60 HDR / SmartTube`):** Activated `av1d@fdc70000` (`550 MHz`) and `rockchip,iommu-av1d` in `opi5p_a16.dtb` (`boot.img` & `recovery.img`), unlocking `c2.rk.av1.decoder`.
+- **Dual 2.5 Gigabit PCIe Ethernet (`Realtek RTL8125B` — `eth0` & `eth1`):** Loads `r8125.ko` at boot across all 4 PCIe buses (`fe150000` NVMe x4, `fe170000` M.2 E-Key, `fe180000` & `fe190000` 2.5GbE) with GICv3-ITS fix for `16 GB RAM` and preserved factory MACs.
+- **Dual Wi-Fi + Bluetooth USB (Hot-Plug) & Miracast:** Full `AIC8800D80` + `RTL8821CU` hot-plug support + `libwfdsink_jni.so` fixed for Android 16 (`1080p` video + audio on `p2p-dev-wlan0` and `p2p0`).
+- **Audio, Video Outputs, Cameras, USB, Thermal & IR:** ES8388 (`+9 dB` HW + `4ch→2ch` fix) + `AudioBoost` (`+20 dB`) + HDMI Bitstream; Dual HDMI 2.1 Out + USB-C DP + HDMI 2.0 IN; MIPI-CSI (`ov13850`/`ov13855`); USB-C 3.1 Host (`always-on`); 6 TSADC thermal zones (`~39 °C` idle); 4 NEC IR protocols; `SerialHelper` NPE fix & AC power locked at `100%`; always-on mode, `usbcore.autosuspend=-1`, and `dmesg_restrict=0`.
+- **Performance:** `0.0` UI animations, Cortex-A76 Big cores unlocked up to **2.4 GHz** across all silicon bins, Cortex-A55 Little cores up to **1.8 GHz**, Mali-G610 MP4 GPU up to **1.0 GHz (`simple_ondemand`)**, `dmc_ondemand`, and `vm.swappiness=0`.
+- **Development Time:** ~25 hours of porting, custom app development (`KarmarraraCapture`, `KarmarraraLog`, `RamCleaner`), and real-hardware validation (`29/12 17:58 → 30/12 18:37`).
 
 ---
 
